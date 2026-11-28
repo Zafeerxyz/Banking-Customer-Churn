@@ -1,28 +1,24 @@
 import pandas as pd
-
-from sklearn.model_selection import (train_test_split,
-                                     RandomizedSearchCV,
-                                     StratifiedKFold)
-
 from scipy.stats import randint
+from sklearn.model_selection import (
+    RandomizedSearchCV,
+    StratifiedKFold,
+    train_test_split,
+)
 
-from src.preprocessing import clean_data
 from src.model import build_random_forest_model
+from src.preprocessing import clean_data
 
 df = pd.read_csv("data/raw/Customer_Churn.csv")
 
 df = clean_data(df)
 
-X = df.drop(columns=["Exited","Complain"])
-y =df["Exited"]
+X = df.drop(columns=["Exited", "Complain"])
+y = df["Exited"]
 
 
 X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42,
-    stratify=y
+    X, y, test_size=0.2, random_state=42, stratify=y
 )
 
 rf_model = build_random_forest_model()
@@ -33,15 +29,11 @@ param_distributions = {
     "classifier__max_depth": [5, 8, 10, 12, 15, None],
     "classifier__min_samples_split": randint(2, 21),
     "classifier__min_samples_leaf": randint(1, 11),
-    "classifier__max_features": ["sqrt", "log2"]
+    "classifier__max_features": ["sqrt", "log2"],
 }
 
 # Cross-validation strategy
-cv = StratifiedKFold(
-    n_splits=5,
-    shuffle=True,
-    random_state=42
-)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
 # Randomized Search
 random_search = RandomizedSearchCV(
@@ -53,7 +45,7 @@ random_search = RandomizedSearchCV(
     random_state=42,
     n_jobs=1,
     return_train_score=True,
-    verbose=1
+    verbose=1,
 )
 
 # Perform hyperparameter tuning
@@ -66,9 +58,9 @@ print("\nBest Cross-Validation F1 Score:")
 print(round(random_search.best_score_, 3))
 
 print("\nTraining F1 Score:")
-print(round(random_search.cv_results_["mean_train_score"][
-    random_search.best_index_
-], 3))
+print(
+    round(random_search.cv_results_["mean_train_score"][random_search.best_index_], 3)
+)
 
 # Get the best model
 best_model = random_search.best_estimator_
@@ -76,9 +68,9 @@ best_model = random_search.best_estimator_
 
 from sklearn.metrics import (
     accuracy_score,
-    f1_score,
+    classification_report,
     confusion_matrix,
-    classification_report
+    f1_score,
 )
 
 y_pred = best_model.predict(X_test)
@@ -93,17 +85,14 @@ print("\nClassification Report:")
 print(classification_report(y_test, y_pred))
 
 import os
+
 import joblib
 
 os.makedirs("artifacts", exist_ok=True)
 
-joblib.dump(
-    best_model,
-    "artifacts/best_model.joblib"
-)
+joblib.dump(best_model, "artifacts/best_model.joblib")
 
 print("Best model saved successfully!")
-
 
 
 # RandomizedSearchCV was performed using 30 parameter combinations

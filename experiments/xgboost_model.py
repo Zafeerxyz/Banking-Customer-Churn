@@ -1,23 +1,20 @@
-
-import pandas as pd
 import joblib
-
-from xgboost import XGBClassifier
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import FunctionTransformer
-from sklearn.model_selection import train_test_split
+import pandas as pd
 from sklearn.metrics import (
     accuracy_score,
+    classification_report,
+    confusion_matrix,
+    f1_score,
     precision_score,
     recall_score,
-    f1_score,
-    confusion_matrix,
-    classification_report
 )
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import FunctionTransformer
+from xgboost import XGBClassifier
 
-from src.preprocessing import clean_data, build_preprocessor
 from src.feature_engineering import create_features
-
+from src.preprocessing import build_preprocessor, clean_data
 
 # 1. Load and clean data
 df = pd.read_csv("data/raw/Customer_Churn.csv")
@@ -29,38 +26,33 @@ y = df["Exited"]
 
 # 3. Train-test split
 X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42,
-    stratify=y
+    X, y, test_size=0.2, random_state=42, stratify=y
 )
 
 # 4. Calculate scale_pos_weight
 scale_pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
 
 # 5. Build XGBoost pipeline
-model = Pipeline(steps=[
-    (
-        "feature_engineering",
-        FunctionTransformer(create_features, validate=False)
-    ),
-    ("preprocessor", build_preprocessor()),
-    (
-        "classifier",
-        XGBClassifier(
-            n_estimators=200,
-            learning_rate=0.05,
-            max_depth=4,
-            subsample=0.8,
-            colsample_bytree=0.8,
-            scale_pos_weight=scale_pos_weight,
-            eval_metric="logloss",
-            random_state=42,
-            n_jobs=-1
-        )
-    )
-])
+model = Pipeline(
+    steps=[
+        ("feature_engineering", FunctionTransformer(create_features, validate=False)),
+        ("preprocessor", build_preprocessor()),
+        (
+            "classifier",
+            XGBClassifier(
+                n_estimators=200,
+                learning_rate=0.05,
+                max_depth=4,
+                subsample=0.8,
+                colsample_bytree=0.8,
+                scale_pos_weight=scale_pos_weight,
+                eval_metric="logloss",
+                random_state=42,
+                n_jobs=-1,
+            ),
+        ),
+    ]
+)
 
 # 6. Train
 model.fit(X_train, y_train)

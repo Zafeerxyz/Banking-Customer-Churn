@@ -1,7 +1,6 @@
-
-from flask import Flask, request, jsonify, render_template
-import pandas as pd
 import joblib
+import pandas as pd
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -25,15 +24,21 @@ def predict():
 
         # Convert numerical inputs
         numeric_columns = [
-            "CreditScore", "Age", "Tenure", "Balance",
-            "NumOfProducts", "EstimatedSalary",
-            "Satisfaction_Score", "Point_Earned",
-            "HasCrCard", "IsActiveMember"
+            "CreditScore",
+            "Age",
+            "Tenure",
+            "Balance",
+            "NumOfProducts",
+            "EstimatedSalary",
+            "Satisfaction_Score",
+            "Point_Earned",
+            "HasCrCard",
+            "IsActiveMember",
         ]
 
         for column in numeric_columns:
             customer_data[column] = float(customer_data[column])
-        
+
         # Validate customer information
 
         if not 300 <= customer_data["CreditScore"] <= 900:
@@ -66,7 +71,6 @@ def predict():
         if customer_data["IsActiveMember"] not in [0, 1]:
             return "Active Member must be 0 or 1", 400
 
-                
         # Convert to DataFrame
         new_customer = pd.DataFrame([customer_data])
 
@@ -82,14 +86,11 @@ def predict():
             "index.html",
             prediction=result,
             churn_probability=f"{probability:.2%}",
-            threshold=f"{THRESHOLD:.0%}"
+            threshold=f"{THRESHOLD:.0%}",
         )
 
     except (ValueError, TypeError, KeyError) as e:
         return f"Invalid customer input: {e}", 400
-
-    except Exception as e:
-        return f"Prediction error: {e}", 500
 
 
 if __name__ == "__main__":
