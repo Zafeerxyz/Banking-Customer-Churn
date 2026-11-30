@@ -1,0 +1,43 @@
+
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+      - data/raw/Customer_Churn.csv
+      - src/prepare.py
+      - src/preprocessing.py
+    params:
+      - params.yaml:
+          - data
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - data/processed/train.csv
+      - src/train.py
+      - src/feature_engineering.py
+      - src/preprocessing.py
+    params:
+      - params.yaml:
+          - data.target
+          - model
+          - artifacts.model_path
+    outs:
+      - artifacts/best_model.joblib
+
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+      - data/processed/test.csv
+      - artifacts/best_model.joblib
+      - src/evaluate.py
+    params:
+      - params.yaml:
+          - data.target
+          - evaluation
+          - artifacts.model_path
+    metrics:
+      - metrics.json
