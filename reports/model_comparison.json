@@ -1,0 +1,292 @@
+{
+    "business_cost_assumptions": {
+        "false_negative_cost": 10000,
+        "false_positive_cost": 500
+    },
+    "models": {
+        "v1_baseline": {
+            "model_path": "artifacts/best_model.joblib",
+            "selected_threshold": 0.04,
+            "validation": {
+                "best_threshold_result": {
+                    "threshold": 0.04,
+                    "accuracy": 0.413125,
+                    "precision": 0.2553870710295291,
+                    "recall": 0.9815950920245399,
+                    "f1_score": 0.4053198226725776,
+                    "true_negative": 341,
+                    "false_positive": 933,
+                    "false_negative": 6,
+                    "true_positive": 320,
+                    "false_negative_cost": 60000.0,
+                    "false_positive_cost": 466500.0,
+                    "total_cost": 526500.0
+                },
+                "brier_score": 0.10322308957758773,
+                "geography_segments": [
+                    {
+                        "segment": "France",
+                        "customers": 837,
+                        "actual_churners": 141,
+                        "predicted_churners": 611,
+                        "precision": 0.22585924713584288,
+                        "recall": 0.9787234042553191,
+                        "f1_score": 0.3670212765957447,
+                        "false_negatives": 3
+                    },
+                    {
+                        "segment": "Germany",
+                        "customers": 388,
+                        "actual_churners": 120,
+                        "predicted_churners": 380,
+                        "precision": 0.3157894736842105,
+                        "recall": 1.0,
+                        "f1_score": 0.48,
+                        "false_negatives": 0
+                    },
+                    {
+                        "segment": "Spain",
+                        "customers": 367,
+                        "actual_churners": 63,
+                        "predicted_churners": 256,
+                        "precision": 0.234375,
+                        "recall": 0.9523809523809523,
+                        "f1_score": 0.3761755485893417,
+                        "false_negatives": 3
+                    },
+                    {
+                        "segment": "nan",
+                        "customers": 8,
+                        "actual_churners": 2,
+                        "predicted_churners": 6,
+                        "precision": 0.3333333333333333,
+                        "recall": 1.0,
+                        "f1_score": 0.5,
+                        "false_negatives": 0
+                    }
+                ],
+                "age_segments": [
+                    {
+                        "segment": "Under 25",
+                        "customers": 80,
+                        "actual_churners": 11,
+                        "predicted_churners": 50,
+                        "precision": 0.22,
+                        "recall": 1.0,
+                        "f1_score": 0.36065573770491804,
+                        "false_negatives": 0
+                    },
+                    {
+                        "segment": "25-34",
+                        "customers": 519,
+                        "actual_churners": 37,
+                        "predicted_churners": 315,
+                        "precision": 0.10158730158730159,
+                        "recall": 0.8648648648648649,
+                        "f1_score": 0.18181818181818182,
+                        "false_negatives": 5
+                    },
+                    {
+                        "segment": "35-44",
+                        "customers": 597,
+                        "actual_churners": 104,
+                        "predicted_churners": 493,
+                        "precision": 0.20892494929006086,
+                        "recall": 0.9903846153846154,
+                        "f1_score": 0.34505862646566166,
+                        "false_negatives": 1
+                    },
+                    {
+                        "segment": "45-54",
+                        "customers": 252,
+                        "actual_churners": 113,
+                        "predicted_churners": 252,
+                        "precision": 0.44841269841269843,
+                        "recall": 1.0,
+                        "f1_score": 0.6191780821917808,
+                        "false_negatives": 0
+                    },
+                    {
+                        "segment": "55+",
+                        "customers": 144,
+                        "actual_churners": 61,
+                        "predicted_churners": 136,
+                        "precision": 0.4485294117647059,
+                        "recall": 1.0,
+                        "f1_score": 0.6192893401015228,
+                        "false_negatives": 0
+                    },
+                    {
+                        "segment": "nan",
+                        "customers": 8,
+                        "actual_churners": 0,
+                        "predicted_churners": 7,
+                        "precision": 0.0,
+                        "recall": 0.0,
+                        "f1_score": 0.0,
+                        "false_negatives": 0
+                    }
+                ]
+            },
+            "test": {
+                "metrics": {
+                    "accuracy": 0.39,
+                    "precision": 0.24845105328376704,
+                    "recall": 0.9828431372549019,
+                    "f1_score": 0.39663699307616224,
+                    "true_negative": 379,
+                    "false_positive": 1213,
+                    "false_negative": 7,
+                    "true_positive": 401
+                },
+                "business_cost": {
+                    "false_negative_cost": 70000.0,
+                    "false_positive_cost": 606500.0,
+                    "total_cost": 676500.0
+                }
+            }
+        },
+        "v2_optuna": {
+            "model_path": "artifacts/best_optuna_model.joblib",
+            "selected_threshold": 0.06,
+            "validation": {
+                "best_threshold_result": {
+                    "threshold": 0.06,
+                    "accuracy": 0.589375,
+                    "precision": 0.32261521972132906,
+                    "recall": 0.9233128834355828,
+                    "f1_score": 0.4781572676727562,
+                    "true_negative": 642,
+                    "false_positive": 632,
+                    "false_negative": 25,
+                    "true_positive": 301,
+                    "false_negative_cost": 250000.0,
+                    "false_positive_cost": 316000.0,
+                    "total_cost": 566000.0
+                },
+                "brier_score": 0.10491600337348528,
+                "geography_segments": [
+                    {
+                        "segment": "France",
+                        "customers": 837,
+                        "actual_churners": 141,
+                        "predicted_churners": 431,
+                        "precision": 0.29466357308584684,
+                        "recall": 0.900709219858156,
+                        "f1_score": 0.44405594405594406,
+                        "false_negatives": 14
+                    },
+                    {
+                        "segment": "Germany",
+                        "customers": 388,
+                        "actual_churners": 120,
+                        "predicted_churners": 310,
+                        "precision": 0.3774193548387097,
+                        "recall": 0.975,
+                        "f1_score": 0.5441860465116279,
+                        "false_negatives": 3
+                    },
+                    {
+                        "segment": "Spain",
+                        "customers": 367,
+                        "actual_churners": 63,
+                        "predicted_churners": 188,
+                        "precision": 0.2978723404255319,
+                        "recall": 0.8888888888888888,
+                        "f1_score": 0.44621513944223107,
+                        "false_negatives": 7
+                    },
+                    {
+                        "segment": "nan",
+                        "customers": 8,
+                        "actual_churners": 2,
+                        "predicted_churners": 4,
+                        "precision": 0.25,
+                        "recall": 0.5,
+                        "f1_score": 0.3333333333333333,
+                        "false_negatives": 1
+                    }
+                ],
+                "age_segments": [
+                    {
+                        "segment": "Under 25",
+                        "customers": 80,
+                        "actual_churners": 11,
+                        "predicted_churners": 29,
+                        "precision": 0.2413793103448276,
+                        "recall": 0.6363636363636364,
+                        "f1_score": 0.35,
+                        "false_negatives": 4
+                    },
+                    {
+                        "segment": "25-34",
+                        "customers": 519,
+                        "actual_churners": 37,
+                        "predicted_churners": 180,
+                        "precision": 0.15555555555555556,
+                        "recall": 0.7567567567567568,
+                        "f1_score": 0.25806451612903225,
+                        "false_negatives": 9
+                    },
+                    {
+                        "segment": "35-44",
+                        "customers": 597,
+                        "actual_churners": 104,
+                        "predicted_churners": 375,
+                        "precision": 0.256,
+                        "recall": 0.9230769230769231,
+                        "f1_score": 0.40083507306889354,
+                        "false_negatives": 8
+                    },
+                    {
+                        "segment": "45-54",
+                        "customers": 252,
+                        "actual_churners": 113,
+                        "predicted_churners": 238,
+                        "precision": 0.47478991596638653,
+                        "recall": 1.0,
+                        "f1_score": 0.6438746438746439,
+                        "false_negatives": 0
+                    },
+                    {
+                        "segment": "55+",
+                        "customers": 144,
+                        "actual_churners": 61,
+                        "predicted_churners": 105,
+                        "precision": 0.5428571428571428,
+                        "recall": 0.9344262295081968,
+                        "f1_score": 0.6867469879518072,
+                        "false_negatives": 4
+                    },
+                    {
+                        "segment": "nan",
+                        "customers": 8,
+                        "actual_churners": 0,
+                        "predicted_churners": 6,
+                        "precision": 0.0,
+                        "recall": 0.0,
+                        "f1_score": 0.0,
+                        "false_negatives": 0
+                    }
+                ]
+            },
+            "test": {
+                "metrics": {
+                    "accuracy": 0.569,
+                    "precision": 0.31484502446982054,
+                    "recall": 0.946078431372549,
+                    "f1_score": 0.4724602203182375,
+                    "true_negative": 752,
+                    "false_positive": 840,
+                    "false_negative": 22,
+                    "true_positive": 386
+                },
+                "business_cost": {
+                    "false_negative_cost": 220000.0,
+                    "false_positive_cost": 420000.0,
+                    "total_cost": 640000.0
+                }
+            }
+        }
+    }
+}

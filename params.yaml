@@ -16,4 +16,4 @@ evaluation:
   threshold: 0.5
 
 artifacts:
-  model_path: artifacts/best_model.joblib
+  model_path: artifacts/dvc_baseline_model.joblib

@@ -26,13 +26,13 @@ stages:
           - model
           - artifacts.model_path
     outs:
-      - artifacts/best_model.joblib
+      - artifacts/dvc_baseline_model.joblib
 
   evaluate:
     cmd: python -m src.evaluate
     deps:
       - data/processed/test.csv
-      - artifacts/best_model.joblib
+      - artifacts/dvc_baseline_model.joblib
       - src/evaluate.py
     params:
       - params.yaml:
@@ -41,3 +41,4 @@ stages:
           - artifacts.model_path
     metrics:
       - metrics.json
+

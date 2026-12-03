@@ -92,6 +92,10 @@ def predict():
     except (ValueError, TypeError, KeyError) as e:
         return f"Invalid customer input: {e}", 400
 
+    except Exception:
+        app.logger.exception("Unexpected prediction error")
+        return "An internal prediction error occurred.", 500
+
 
 if __name__ == "__main__":
     app.run(debug=True)
