@@ -32,3 +32,10 @@ tempCodeRunnerFile.py
 # Generated models
 artifacts/best_optuna_model.joblib
 /metrics.json
+
+# Docker environment configuration
+.env.*
+!.env.example
+
+# Generated batch inference outputs
+data/batch_predictions.csv

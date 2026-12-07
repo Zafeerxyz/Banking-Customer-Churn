@@ -5,12 +5,16 @@ stages:
     deps:
     - path: data/raw/Customer_Churn.csv
       hash: md5
-      md5: 7ccb130db8fbe74c9e689cbaca49ec68
-      size: 943085
+      md5: c347e69753f23fa362db09f37300d7bc
+      size: 943042
+    - path: src/data_validation.py
+      hash: md5
+      md5: c677b5659a9f293ac89b7c1524aa48e0
+      size: 1932
     - path: src/prepare.py
       hash: md5
-      md5: 2b522e8fb8ba5e3dc050437085725170
-      size: 1547
+      md5: 0e09776edd1c84a2e4c48edb35146ba2
+      size: 1672
     - path: src/preprocessing.py
       hash: md5
       md5: b38d974ffd9ac6926b80b64dab84f174
@@ -25,19 +29,19 @@ stages:
     outs:
     - path: data/processed/test.csv
       hash: md5
-      md5: 60d589ad077832545737d12f149817e2
-      size: 152152
+      md5: 995c750380880a63c10e771f5bb9e073
+      size: 142302
     - path: data/processed/train.csv
       hash: md5
-      md5: 8ab68e88a9837e58a826adb4831589bd
-      size: 606762
+      md5: 296afd3aecf939151dd2d354e73063fa
+      size: 567612
   train:
     cmd: python -m src.train
     deps:
     - path: data/processed/train.csv
       hash: md5
-      md5: 8ab68e88a9837e58a826adb4831589bd
-      size: 606762
+      md5: 296afd3aecf939151dd2d354e73063fa
+      size: 567612
     - path: src/feature_engineering.py
       hash: md5
       md5: 5bb359d68dad9fd311a03b521b826f4e
@@ -63,19 +67,19 @@ stages:
     outs:
     - path: artifacts/dvc_baseline_model.joblib
       hash: md5
-      md5: 8202bd20a5d63fc1ae3bce73ef470a09
-      size: 147853
+      md5: b416ef9a674e6d1d76e3db53f79a95da
+      size: 147677
   evaluate:
     cmd: python -m src.evaluate
     deps:
     - path: artifacts/dvc_baseline_model.joblib
       hash: md5
-      md5: 8202bd20a5d63fc1ae3bce73ef470a09
-      size: 147853
+      md5: b416ef9a674e6d1d76e3db53f79a95da
+      size: 147677
     - path: data/processed/test.csv
       hash: md5
-      md5: 60d589ad077832545737d12f149817e2
-      size: 152152
+      md5: 995c750380880a63c10e771f5bb9e073
+      size: 142302
     - path: src/evaluate.py
       hash: md5
       md5: 49af468ca801839a50a315f540294fbd

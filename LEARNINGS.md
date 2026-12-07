@@ -242,3 +242,56 @@ dvc exp show
 ```
 
 **Day 2 outcome:** Implemented dataset versioning, configured DVC storage, built a three-stage ML pipeline, compared experiments, and validated restoration in a fresh clone.
+
+
+
+## Day 6 — Docker Compose Multi-Container Setup
+
+### Architecture
+
+Created a multi-container setup using Docker Compose.
+
+Services:
+- FastAPI: Port 8083
+- MLflow: Port 5000
+
+### MLflow Configuration
+- Used existing SQLite tracking database.
+- Mounted existing MLflow artifacts directory.
+- Enabled MLflow artifact serving.
+- Configured allowed hosts for internal Docker communication.
+- Added MLflow health check.
+
+### FastAPI Configuration
+- Connected to MLflow using http://mlflow:5000.
+- Loaded registered model Banking-Customer-Churn.
+- Loaded champion alias, version 1.
+- Persisted prediction logs using a bind-mounted SQLite database.
+
+### Validation Results
+
+| Test | Result |
+|---|---|
+| MLflow container health | Passed |
+| FastAPI container health | Passed |
+| API readiness | Passed |
+| Champion model loading | Passed |
+| Prediction endpoint | Passed |
+| Prediction logging | Passed |
+
+### Sample Prediction
+
+- Prediction: 0 (No Churn)
+- Churn probability: 0.0485
+- Decision threshold: 0.10
+- Model version: 1
+- Prediction latency: 85.57 ms
+- Prediction record ID: 23
+
+### Key Learnings
+
+- Docker Compose manages multiple related containers.
+- Containers communicate through service names.
+- Bind mounts preserve application data outside containers.
+- Health checks help control service startup dependencies.
+- MLflow can serve registered models to containerized APIs.

@@ -4,6 +4,7 @@ import pandas as pd
 import yaml
 from sklearn.model_selection import train_test_split
 
+from src.data_validation import validate_customer_data
 from src.preprocessing import clean_data
 
 
@@ -16,20 +17,23 @@ def main():
     # 2. Load original dataset
     df = pd.read_csv(params["data"]["path"])
 
-    # 3. Clean dataset
+    # 3. Validate raw dataset
+    df = validate_customer_data(df)
+
+    # 4. Clean dataset
     df = clean_data(df)
 
-    # 4. Remove leakage feature
+    # 5. Remove leakage feature
     if "Complain" in df.columns:
         df = df.drop(columns=["Complain"])
 
-    # 5. Separate features and target
+    # 6. Separate features and target
     target = params["data"]["target"]
 
     X = df.drop(columns=[target])
     y = df[target]
 
-    # 6. Split dataset
+    # 7. Split dataset
     X_train, X_test, y_train, y_test = train_test_split(
         X,
         y,
@@ -38,18 +42,18 @@ def main():
         stratify=y,
     )
 
-    # 7. Combine features and target
+    # 8. Combine features and target
     train_data = X_train.copy()
     train_data[target] = y_train
 
     test_data = X_test.copy()
     test_data[target] = y_test
 
-    # 8. Create output directory
+    # 9. Create output directory
     output_dir = Path("data/processed")
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # 9. Save prepared datasets
+    # 10. Save prepared datasets
     train_data.to_csv(output_dir / "train.csv", index=False)
     test_data.to_csv(output_dir / "test.csv", index=False)
 

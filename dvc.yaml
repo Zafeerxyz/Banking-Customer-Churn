@@ -6,6 +6,7 @@ stages:
       - data/raw/Customer_Churn.csv
       - src/prepare.py
       - src/preprocessing.py
+      - src/data_validation.py
     params:
       - params.yaml:
           - data

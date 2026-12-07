@@ -1,9 +1,13 @@
+import os
+
 import mlflow
 from mlflow import MlflowClient
 
-MODEL_NAME = "Banking-Customer-Churn"
-TRACKING_URI = "http://127.0.0.1:5000"
-MODEL_ALIAS = "champion"
+TRACKING_URI = os.getenv("TRACKING_URI", "http://host.docker.internal:5000")
+
+MODEL_NAME = os.getenv("MODEL_NAME", "Banking-Customer-Churn")
+
+MODEL_ALIAS = os.getenv("MODEL_ALIAS", "champion")
 
 
 def load_champion_model():

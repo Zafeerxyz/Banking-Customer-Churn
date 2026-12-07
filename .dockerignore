@@ -1,0 +1,46 @@
+# Python environments
+.venv/
+venv/
+
+# Git and development tools
+.git/
+.dvc/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# Local MLflow tracking database and artifacts
+mlflow.db
+mlartifacts/
+
+# Local databases
+*.db
+
+# DVC and project-generated files
+data/
+notebooks/
+experiments/
+reports/
+docs/
+
+# Temporary files
+tempCodeRunnerFile.py
+
+# Docker environment configuration
+.env
+.env.*
+
+# Allow a safe example template if created later
+!.env.example
+
+# Generated batch inference outputs
+data/batch_predictions.csv
