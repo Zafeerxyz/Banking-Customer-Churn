@@ -15,43 +15,83 @@ jobs:
     runs-on: [self-hosted, windows, x64]
 
     steps:
+      # 1. Checkout repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # 2. Verify Python
       - name: Verify Python
+        shell: pwsh
         run: |
           python --version
           python -m pip --version
 
+      # 3. Upgrade pip
       - name: Upgrade pip
+        shell: pwsh
         run: python -m pip install --upgrade pip
 
+      # 4. Install dependencies
       - name: Install dependencies
+        shell: pwsh
         run: python -m pip install -r requirements-ci.txt
 
+      # 5. Configure local DVC remote
       - name: Configure local DVC remote
         shell: pwsh
         run: |
           dvc remote add --local --force localstorage "C:/Users/Zafeer/dvc-storage/banking-churn"
 
-      - name: Verify DVC remote
+      # 6. Diagnose DVC environment
+      - name: Diagnose DVC environment
         shell: pwsh
         run: |
-          Write-Host "DVC remotes:"
-          dvc remote list
-          Write-Host "Local config:"
-          Get-Content .dvc/config.local
+          Write-Host "========== CURRENT DIRECTORY =========="
+          Get-Location
 
+          Write-Host "========== CURRENT USER =========="
+          whoami
+
+          Write-Host "========== DVC VERSION =========="
+          dvc version
+
+          Write-Host "========== DVC ROOT =========="
+          dvc root
+
+          Write-Host "========== DVC REMOTES =========="
+          dvc remote list
+
+          Write-Host "========== LOCAL DVC CONFIG =========="
+          if (Test-Path ".dvc/config.local") {
+              Get-Content ".dvc/config.local"
+          }
+          else {
+              Write-Host ".dvc/config.local does not exist"
+          }
+
+          Write-Host "========== STORAGE DIRECTORY =========="
+          Test-Path "C:/Users/Zafeer/dvc-storage/banking-churn"
+
+          Write-Host "========== STORAGE CONTENTS =========="
+          Get-ChildItem "C:/Users/Zafeer/dvc-storage/banking-churn"
+
+      # 7. Pull DVC artifacts
       - name: Pull DVC artifacts
         shell: pwsh
         run: |
-          dvc pull -r localstorage
+          dvc pull -v -r localstorage
 
+      # 8. Run Ruff lint
       - name: Run Ruff lint
+        shell: pwsh
         run: ruff check .
 
+      # 9. Check formatting
       - name: Check formatting
+        shell: pwsh
         run: ruff format --check .
 
+      # 10. Run tests
       - name: Run tests
+        shell: pwsh
         run: python -m pytest -v
