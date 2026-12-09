@@ -31,7 +31,13 @@ jobs:
 
       - name: Configure local DVC remote
         run: |
-          dvc remote add --local localstorage C:/Users/Zafeer/dvc-storage/banking-churn
+          dvc remote add --local --force localstorage "C:/Users/Zafeer/dvc-storage/banking-churn"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify DVC remote
+        run: |
+          dvc remote list
+          Get-Content .dvc/config.local
 
       - name: Pull DVC artifacts
         run: dvc pull -r localstorage
