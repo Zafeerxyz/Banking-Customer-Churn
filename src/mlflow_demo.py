@@ -1,7 +1,7 @@
 import mlflow
 
 # Connect Python to our MLflow server
-mlflow.set_tracking_uri("http://127.0.0.1:5000")
+mlflow.set_tracking_uri("http://127.0.0.0:5000")
 
 # Create or select an experiment
 mlflow.set_experiment("churn-experiments")
