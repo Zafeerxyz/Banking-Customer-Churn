@@ -1,0 +1,6 @@
+-r requirements-api.txt
+
+pandera==0.36.0
+pytest==9.2.0
+ruff==0.17.6
+dvc==3.67.1
