@@ -5,16 +5,16 @@ stages:
     deps:
     - path: data/raw/Customer_Churn.csv
       hash: md5
-      md5: c347e69753f23fa362db09f37300d7bc
-      size: 943042
+      md5: b9df6aa3169d4123d036ed39f83bc579
+      size: 933041
     - path: src/data_validation.py
       hash: md5
-      md5: c677b5659a9f293ac89b7c1524aa48e0
-      size: 1932
+      md5: 6d6fd047340f6e1e598eccb3e1e052a2
+      size: 1832
     - path: src/prepare.py
       hash: md5
-      md5: 0e09776edd1c84a2e4c48edb35146ba2
-      size: 1672
+      md5: c5afe1e4ff74c552eb7853e7faa15e3c
+      size: 1674
     - path: src/preprocessing.py
       hash: md5
       md5: b38d974ffd9ac6926b80b64dab84f174
@@ -67,14 +67,14 @@ stages:
     outs:
     - path: artifacts/dvc_baseline_model.joblib
       hash: md5
-      md5: b416ef9a674e6d1d76e3db53f79a95da
+      md5: 545895187624f35e1b492ccf11d2b5f0
       size: 147677
   evaluate:
     cmd: python -m src.evaluate
     deps:
     - path: artifacts/dvc_baseline_model.joblib
       hash: md5
-      md5: b416ef9a674e6d1d76e3db53f79a95da
+      md5: 545895187624f35e1b492ccf11d2b5f0
       size: 147677
     - path: data/processed/test.csv
       hash: md5
