@@ -40,7 +40,7 @@ jobs:
       - name: Configure local DVC remote
         shell: pwsh
         run: |
-          dvc remote add --local --force localstorage "C:/Users/Zafeer/dvc-storage/banking-churn"
+          dvc remote add --local --force localstorage "C:/Users/zafee/dvc-storage/banking-churn"
 
       # 6. Pull DVC artifacts
       - name: Pull DVC artifacts
