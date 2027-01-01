@@ -1,355 +1,298 @@
-# Banking Customer Churn Prediction — MLOps Project
+# Banking Customer Churn Prediction | End-to-End ML & MLOps
 
-An end-to-end Machine Learning Operations (MLOps) project that develops, tracks, evaluates, registers, and serves a banking customer churn prediction model.
+An end-to-end machine learning and MLOps project that predicts customer churn in the banking industry. This project covers the complete machine learning lifecycle, from data preprocessing and model development to model serving, experiment tracking, containerization, CI/CD, and monitoring.
 
-The project focuses on building a reproducible and maintainable ML workflow while applying practical MLOps engineering practices.
+The goal is to demonstrate how a machine learning model can be developed and integrated into a reproducible, deployable, and monitorable application.
+
+---
 
 ## Project Overview
 
-Customer churn is a major challenge for banking institutions. Identifying customers who are likely to leave allows banks to take proactive retention measures.
+Customer churn occurs when customers stop using a bank's products or services. Identifying customers who are likely to leave helps financial institutions take proactive retention measures.
 
-This project uses historical banking customer data to predict whether a customer is likely to churn.
+This project uses supervised machine learning classification models to predict whether a banking customer is likely to churn.
 
-Beyond model development, the project demonstrates how to manage the complete ML lifecycle — from data preparation and experiment tracking to model evaluation, registry management, promotion decisions, and API-based inference.
+Beyond model development, the project implements MLOps practices to support model management, API deployment, experiment tracking, and application monitoring.
 
-### Key Objectives
+### Key Features
 
-- Build a reliable customer churn prediction model.
-- Create reproducible ML training and evaluation workflows.
-- Version datasets and track pipeline changes.
-- Track experiments, parameters, metrics, and model artifacts.
-- Evaluate models using business-oriented metrics.
-- Register and manage model versions.
-- Implement automated model promotion criteria.
-- Deploy the registered model through a FastAPI application.
-- Monitor prediction requests through structured logging and database records.
+- Exploratory Data Analysis and data preprocessing.
+- Feature engineering and classification model development.
+- Model comparison and hyperparameter optimization.
+- Class imbalance analysis and handling.
+- Flask-based web application.
+- FastAPI-based REST API for model serving.
+- MLflow experiment tracking and model registry.
+- DVC for data and pipeline versioning.
+- Docker and Docker Compose deployment.
+- GitHub Actions CI/CD workflows.
+- Prometheus and Grafana monitoring.
+- Evidently AI for data-drift analysis.
+- Prediction logging and request tracking.
+
+---
 
 ## Technology Stack
 
-| Area | Technologies |
+| Category | Technologies |
 |---|---|
 | Programming | Python |
 | Data Processing | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn |
 | Machine Learning | Scikit-learn, XGBoost |
 | Hyperparameter Optimization | Optuna |
-| Data Versioning | DVC |
-| Experiment Tracking | MLflow |
-| Model Explainability | SHAP |
-| API Development | FastAPI, Uvicorn |
+| Web Application | Flask |
+| API Development | FastAPI |
 | Data Validation | Pydantic |
-| Database | SQLite |
+| Experiment Tracking | MLflow |
+| Data Versioning | DVC |
+| Containerization | Docker, Docker Compose |
+| CI/CD | GitHub Actions |
+| Monitoring | Prometheus, Grafana |
+| Data Drift | Evidently AI |
 | Testing | Pytest |
-| Code Quality | Ruff, Pre-commit |
 | Version Control | Git, GitHub |
 
-## Architecture
+---
 
-```text
-             Banking Customer Dataset
-                       |
-                       v
-              Data Preparation
-                       |
-                       v
-              Feature Engineering
-                       |
-                       v
-                Model Training
-                       |
-                       v
-              Model Evaluation
-                       |
-             +---------+---------+
-             |                   |
-             v                   v
-       Experiment Tracking   Evaluation Reports
-             |
-             v
-       MLflow Model Registry
-             |
-             v
-       Model Promotion Gate
-             |
-       +-----+------+
-       |            |
-       v            v
-    Approved     Rejected
-       |
-       v
-   Champion Model
-       |
-       v
-    FastAPI Service
-       |
-       v
-  Prediction Endpoints
-       |
-       v
-  Structured Logs
-       |
-       v
-  SQLite Prediction Records
-```
+## Machine Learning Workflow
+
+The project follows a structured machine learning workflow.
+
+### 1. Data Understanding and EDA
+
+- Explore customer demographics and banking information.
+- Analyze numerical and categorical features.
+- Identify missing values and invalid records.
+- Examine the target variable distribution.
+- Investigate relationships between customer attributes and churn.
+
+### 2. Data Preprocessing
+
+- Handle missing values.
+- Identify and handle invalid data.
+- Process numerical and categorical features.
+- Prepare training, validation, and testing datasets.
+- Address class imbalance within the training workflow.
+
+### 3. Feature Engineering
+
+Create additional features to improve the representation of customer behavior.
+
+Examples include:
+- Balance-to-salary ratio.
+- Age groups.
+- Zero-balance indicators.
+- Product-risk indicators.
+
+### 4. Model Development
+
+Explore and compare classification algorithms, including:
+
+- Gradient Boosting Classifier.
+- XGBoost Classifier.
+
+### 5. Model Evaluation
+
+Evaluate models using classification metrics:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- ROC-AUC
+
+Model evaluation considers the impact of false positives and false negatives rather than relying only on accuracy.
+
+### 6. Hyperparameter Optimization
+
+Experiment with hyperparameter configurations to improve model performance and identify suitable model settings.
+
+### 7. Model Selection
+
+Select the model based on evaluation results and manage the selected model through MLflow Model Registry.
+
+---
+
+## Application Architecture
+
+The project separates the web interface, prediction API, model management, and monitoring components.
+
+### Flask Web Application
+
+Flask provides a web-based interface for customer churn predictions.
+
+Features:
+- Customer information input.
+- Model-based churn prediction.
+- Churn probability display.
+- Decision-threshold-based classification.
+- Prediction result presentation.
+
+### FastAPI Model Serving
+
+FastAPI provides a dedicated REST API for serving the registered machine learning model.
+
+The API loads the Champion model from MLflow Model Registry during application startup.
+
+**API capabilities:**
+- Single-customer predictions.
+- Batch predictions.
+- Pydantic request validation.
+- Model readiness checks.
+- Model version information.
+- Configurable decision threshold.
+- Unique request ID generation.
+- Structured request and latency logging.
+- Prediction logging.
+- Prometheus metrics instrumentation.
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | API welcome message |
+| GET | `/health` | Health check |
+| GET | `/ready` | Model readiness check |
+| GET | `/version` | Model version information |
+| POST | `/api/v1/predict` | Single-customer prediction |
+| POST | `/api/v1/predict/batch` | Batch customer predictions |
+| GET | `/metrics` | Prometheus metrics |
+
+Interactive API documentation is available through Swagger UI.
+
+---
+
+## MLOps Implementation
+
+### MLflow — Experiment Tracking and Model Registry
+
+MLflow is used to manage the machine learning experiment lifecycle.
+
+Implementation includes:
+- Experiment tracking.
+- Model performance metrics.
+- Model artifact management.
+- Model registration.
+- Model version management.
+- Champion model alias for production model loading.
+
+The FastAPI application loads the registered Champion model from MLflow Model Registry.
+
+### DVC — Data and Pipeline Versioning
+
+DVC supports machine learning data and pipeline versioning.
+
+It helps maintain reproducibility and track changes in the data and pipeline stages.
+
+### Docker and Docker Compose
+
+Docker packages the application and supporting services into containers.
+
+Docker Compose coordinates the following services:
+
+| Service | Purpose | Host Port |
+|---|---|---:|
+| FastAPI | ML prediction service | 8083 |
+| MLflow | Experiment tracking and model registry | 5000 |
+| Prometheus | Metrics collection | 9090 |
+| Grafana | Monitoring dashboards | 3000 |
+
+The API communicates with MLflow through the internal Docker service address.
+
+### CI/CD — GitHub Actions
+
+GitHub Actions automates project validation and CI/CD workflows.
+
+The project uses automated workflows for testing and build-related quality checks.
+
+### Monitoring — Prometheus and Grafana
+
+Prometheus collects application metrics exposed by FastAPI.
+
+Grafana provides dashboards for observing application behavior and monitoring metrics.
+
+The Prometheus configuration uses a 15-second scrape interval and a 15-day data retention period.
+
+### Data Drift — Evidently AI
+
+Evidently AI is used to explore and generate data-drift reports.
+
+This supports the analysis of changes between reference data and incoming data distributions.
+
+---
 
 ## Project Structure
 
 ```text
 Banking-Customer-Churn/
 │
+├── .github/
+│   └── workflows/
+│
+├── .dvc/
+│
 ├── api/
-│   ├── main.py
-│   ├── config.py
 │   ├── schemas/
 │   │   └── prediction.py
+│   │
 │   ├── services/
 │   │   ├── model_loader.py
 │   │   └── prediction_logger.py
-│   └── tests/
-│       ├── test_schemas.py
-│       ├── test_model_loader.py
-│       ├── test_prediction.py
-│       └── test_latency.py
+│   │
+│   ├── tests/
+│   │   ├── conftest.py
+│   │   ├── test_latency.py
+│   │   ├── test_model_loader.py
+│   │   ├── test_prediction.py
+│   │   └── test_schemas.py
+│   │
+│   ├── config.py
+│   └── main.py
 │
 ├── artifacts/
-│   ├── best_model.joblib
-│   ├── best_optuna_model.joblib
-│   ├── gradient_boosting_model.joblib
-│   └── xgboost_model.joblib
 │
 ├── data/
 │   ├── raw/
 │   └── processed/
 │
 ├── docs/
-│   └── model_card.md
-│
 ├── experiments/
-│   ├── compare_models.py
-│   ├── feature_importance.py
-│   ├── gradient_boosting_tuning.py
-│   ├── gridsearch.py
-│   ├── hyperparameter_tuning.py
-│   └── xgboost_model.py
+├── monitoring/
+│   └── prometheus.yml
 │
+├── notebooks/
 ├── reports/
-│   ├── calibration_curve.png
-│   ├── calibration_metrics.json
-│   ├── model_comparison.json
-│   ├── promotion_decision.json
-│   ├── segment_metrics.json
-│   ├── shap_summary.png
-│   └── threshold_analysis.json
-│
 ├── src/
-│   ├── preprocessing.py
-│   ├── feature_engineering.py
-│   ├── prepare.py
-│   ├── train.py
-│   ├── evaluate.py
-│   ├── optimize.py
-│   ├── track_experiments.py
-│   ├── register_models.py
-│   ├── compare_model_versions.py
-│   ├── calibration_analysis.py
-│   ├── threshold_analysis.py
-│   ├── segment_evaluation.py
-│   ├── shap_analysis.py
-│   └── promote.py
+├── static/
+├── templates/
+├── tests/
 │
-├── .dvc/
-├── .gitignore
-├── .pre-commit-config.yaml
+├── app.py
+├── predict.py
+├── Dockerfile
+├── docker-compose.yml
 ├── dvc.yaml
 ├── dvc.lock
 ├── params.yaml
+│
 ├── requirements.txt
+├── requirements-api.txt
+├── requirements-ci.txt
+│
+├── .env.example
+├── .gitignore
 ├── README.md
 └── LEARNINGS.md
 ```
 
-*The structure above describes the main project components. Some generated files and local runtime data are intentionally excluded from Git.*
+*This is a representative project structure. Local runtime files, databases, and generated artifacts may not be included in Git.*
 
-## Dataset
-
-The project uses a banking customer churn dataset containing customer demographics, account information, financial attributes, and customer activity details.
-
-### Target Variable
-
-- `Exited`: Indicates whether the customer left the bank.
-
-### Important Features
-
-| Feature | Description |
-|---|---|
-| CreditScore | Customer credit score |
-| Geography | Customer's geographical region |
-| Gender | Customer gender |
-| Age | Customer age |
-| Tenure | Number of years with the bank |
-| Balance | Customer account balance |
-| NumOfProducts | Number of banking products |
-| HasCrCard | Whether the customer owns a credit card |
-| IsActiveMember | Customer activity status |
-| EstimatedSalary | Estimated annual salary |
-| Card_Type | Type of banking card |
-| Satisfaction_Score | Customer satisfaction score |
-| Point_Earned | Customer reward points |
-
-The preprocessing workflow removes irrelevant identifiers and excludes the `Complain` feature because of its extremely high correlation with the target, which could introduce target leakage.
-
-## MLOps Implementation
-
-### 1. Project Setup and Pipeline Development
-
-- Organized the project into modular components.
-- Separated preprocessing, feature engineering, training, and evaluation.
-- Centralized model and evaluation configurations in `params.yaml`.
-- Introduced Ruff and pre-commit for code quality.
-- Used Git branches for development and version control.
-
-### 2. Data and Pipeline Versioning — DVC
-
-DVC is used to manage dataset versions independently of Git's source-code tracking.
-
-Implemented:
-- DVC initialization.
-- Dataset tracking using `.dvc` metadata files.
-- Remote storage configuration using Google Drive.
-- Dataset synchronization with `dvc push` and `dvc pull`.
-- Pipeline configuration through `dvc.yaml`.
-- Parameter and pipeline metadata tracking.
-
-The raw dataset is not directly committed to GitHub. Its DVC metadata is version-controlled instead.
-
-### 3. Experiment Tracking — MLflow
-
-MLflow is used to organize and track machine learning experiments.
-
-Implemented:
-- Experiment and run tracking.
-- Parameter and metric logging.
-- Model artifact logging.
-- Model comparison.
-- Hyperparameter optimization using Optuna.
-- Model registration.
-
-Tracked information includes model configurations, evaluation metrics, experiment artifacts, and model versions.
-
-### 4. Model Evaluation and Explainability
-
-Model evaluation extends beyond accuracy to include metrics relevant to customer retention.
-
-Implemented:
-- Precision, recall, F1-score, and confusion matrix analysis.
-- Decision threshold analysis.
-- Business-cost-based evaluation.
-- Probability calibration analysis.
-- Customer segment evaluation.
-- SHAP-based model explainability.
-- Model comparison across registered versions.
-
-The evaluation workflow considers the business impact of false negatives and false positives.
-
-### 5. Model Registry and Promotion Gate
-
-MLflow Model Registry is used to manage model versions and identify the currently approved production candidate.
-
-Implemented:
-- Registered model versions.
-- Champion and challenger model comparison.
-- Model aliases.
-- Promotion criteria.
-- Automated promotion decisions.
-- Model documentation through a model card.
-
-The promotion gate checks model performance and business-oriented criteria before changing the champion alias.
-
-A challenger that does not satisfy the promotion criteria should not replace the current champion.
-
-### 6. Model Serving — FastAPI
-
-The registered champion model is served through a FastAPI application.
-
-The application loads the model using its MLflow registry alias.
-
-#### API Endpoints
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/v1/predict` | Single customer prediction |
-| POST | `/api/v1/predict/batch` | Batch predictions |
-| GET | `/health` | Application health |
-| GET | `/ready` | Application readiness |
-| GET | `/version` | Current model information |
-
-Interactive API documentation is available through FastAPI's Swagger interface.
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-#### Prediction Response
-
-The prediction response includes:
-
-- Prediction result.
-- Prediction label.
-- Churn probability.
-- Decision threshold.
-- Model name.
-- Model version.
-
-### 7. Logging and Observability
-
-The API incorporates basic operational observability.
-
-Implemented:
-- Structured JSON logging.
-- Request identification.
-- Prediction latency measurement.
-- SQLite-based prediction logging.
-- Model version tracking for each prediction.
-
-Prediction records include the input data, output, probability, threshold, model version, latency, and timestamp.
-
-### 8. Testing
-
-Pytest is used to validate the serving application.
-
-Test coverage includes:
-
-- Pydantic schema validation.
-- Model loading.
-- Prediction correctness using a golden input.
-- API response validation.
-- Prediction latency smoke testing.
-
-## Configuration
-
-Model and evaluation parameters are maintained in `params.yaml`.
-
-Examples of configurable settings include:
-
-- Training parameters.
-- Evaluation metric.
-- Decision threshold.
-- False-positive and false-negative costs.
-- Model artifact path.
-- Model promotion criteria.
-
-This reduces hardcoded configuration and makes experiments easier to reproduce.
+---
 
 ## Installation and Setup
 
-### Prerequisites
-
-- Python 3.13
-- Git
-- DVC
-- Access to the configured DVC remote
-- MLflow
-
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Zafeerxyz/Banking-Customer-Churn.git
@@ -357,109 +300,198 @@ git clone https://github.com/Zafeerxyz/Banking-Customer-Churn.git
 cd Banking-Customer-Churn
 ```
 
-### 2. Create a virtual environment
-
-Windows PowerShell:
-
-```powershell
-python -m venv .venv
-
-.venv\Scripts\Activate.ps1
-```
-
-### 3. Install dependencies
+### 2. Create a Virtual Environment
 
 ```bash
+python -m venv .venv
+```
+
+Activate on Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
+
 pip install -r requirements.txt
 ```
 
-### 4. Retrieve the dataset
+For API-related dependencies:
 
 ```bash
-dvc pull
+pip install -r requirements-api.txt
 ```
 
-### 5. Start the MLflow tracking server
+### 4. Configure Environment Variables
 
-Start the MLflow server using the project's configured backend database and artifact storage.
+Create a `.env` file using `.env.example` as a reference.
 
-The API requires access to the same tracking server and registered model registry.
+Configure the required MLflow and application settings.
 
-### 6. Start the FastAPI application
+Do not commit `.env` files or credentials to GitHub.
+
+---
+
+## Running the Applications
+
+### Flask Web Application
+
+The Flask application provides the customer-facing prediction interface.
+
+Run:
 
 ```bash
-uvicorn api.main:app --reload
+python app.py
 ```
 
-Open:
+If running alongside the Docker Compose stack, configure Flask to use port `5001`, because MLflow already uses host port `5000`.
+
+Access:
 
 ```text
-http://127.0.0.1:8000/docs
+http://localhost:5001
 ```
 
-**Note:** The local MLflow database, artifact directory, and prediction database are runtime data and are not included in GitHub. A fresh environment must initialize or restore the required MLflow tracking and registry state before using the registered-model API.
+### FastAPI Service
+
+The recommended way to run the FastAPI service is through Docker Compose.
+
+For standalone local execution, install all API dependencies first, including `prometheus-fastapi-instrumentator`.
+
+Run:
+
+```bash
+uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+
+Access the interactive API documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+---
+
+## Docker Deployment
+
+The Docker Compose configuration runs four services:
+
+- FastAPI
+- MLflow
+- Prometheus
+- Grafana
+
+### Build and Start Services
+
+```bash
+docker compose up -d --build
+```
+
+### Check Running Containers
+
+```bash
+docker compose ps
+```
+
+### View API Logs
+
+```bash
+docker compose logs -f api
+```
+
+### View MLflow Logs
+
+```bash
+docker compose logs -f mlflow
+```
+
+### Stop Services
+
+```bash
+docker compose down
+```
+
+This command stops and removes the Compose containers and network while preserving named volumes and host-mounted data.
+
+### Service URLs
+
+| Service | URL |
+|---|---|
+| FastAPI Swagger UI | http://localhost:8083/docs |
+| FastAPI Metrics | http://localhost:8083/metrics |
+| FastAPI Health | http://localhost:8083/health |
+| MLflow | http://localhost:5000 |
+| Prometheus | http://localhost:9090 |
+| Grafana | http://localhost:3000 |
+
+---
 
 ## Testing
 
-Run the complete test suite:
+Run the project test suite:
 
 ```bash
-python -m pytest -v
+pytest
 ```
 
-Run code-quality checks:
+Run tests with detailed output:
 
 ```bash
-pre-commit run --all-files
+pytest -v
 ```
 
-## Current Project Status
+Run API-specific tests:
 
-| Area | Status |
-|---|---|
-| Project structure and configuration | Completed |
-| Data versioning with DVC | Implemented |
-| Pipeline configuration | Implemented |
-| MLflow experiment tracking | Implemented |
-| Hyperparameter optimization | Implemented |
-| Model evaluation and explainability | Implemented |
-| Model registry | Implemented |
-| Model promotion gate | Implemented |
-| FastAPI model serving | Implemented |
-| Prediction logging | Implemented |
-| API testing | Implemented |
-| Docker and containerization | Planned |
-| CI/CD automation | Planned |
-| Production monitoring | Planned |
+```bash
+pytest api/tests/ -v
+```
+
+---
+
+## Monitoring and Observability
+
+The FastAPI service exposes Prometheus metrics through:
+
+```text
+http://localhost:8083/metrics
+```
+
+The monitoring stack includes:
+
+- Request metrics.
+- API request logging.
+- Request ID tracking.
+- Prediction latency logging.
+- Model readiness information.
+- Grafana dashboards.
+
+The API also records prediction information, including the prediction result, churn probability, decision threshold, model version, and latency.
+
+---
 
 ## Future Improvements
 
-- Containerize the API and MLflow services using Docker.
-- Introduce Docker Compose for multi-service orchestration.
-- Implement CI/CD pipelines using GitHub Actions.
-- Add automated model validation and deployment workflows.
-- Introduce production monitoring and data drift detection.
-- Improve deployment scalability and model lifecycle automation.
+- Automated model retraining and promotion.
+- Advanced model drift monitoring.
+- Kubernetes-based deployment and scaling.
+- Automated model-quality validation.
+- Improved production alerting and observability.
+- Cloud deployment with automated rollback.
 
-## Learning Outcomes
-
-This project is designed to demonstrate practical experience with:
-
-- Reproducible machine learning workflows.
-- Data and model versioning.
-- Experiment tracking and model registry management.
-- Model evaluation and explainability.
-- Business-driven model promotion.
-- REST API development and model serving.
-- Testing and code quality.
-- Basic prediction logging and observability.
+---
 
 ## Author
 
 **Mohammed Zafeer**
 
-- GitHub: [@Zafeerxyz](https://github.com/Zafeerxyz)
+Machine Learning | MLOps | Data Science
+
+GitHub: [Zafeerxyz](https://github.com/Zafeerxyz)
 
 ---
 
-*This is an ongoing MLOps learning project, developed incrementally to explore and implement real-world machine learning engineering practices.*
+*This project demonstrates the development and operationalization of a machine learning application using practical ML and MLOps engineering practices.*

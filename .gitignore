@@ -39,3 +39,14 @@ artifacts/best_optuna_model.joblib
 
 # Generated batch inference outputs
 data/batch_predictions.csv
+
+# Local GitHub Actions runner (contains credentials)
+actions-runner/
+
+# Local MLflow databases and runtime storage
+mlflow.db/
+mlflow_data/
+mlflow_fresh_20261228/
+mlartifacts/
+# Python version-specific virtual environments
+.venv*/
