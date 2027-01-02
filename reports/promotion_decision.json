@@ -1,0 +1,99 @@
+{
+    "approved": false,
+    "checks": {
+        "f1_improvement": {
+            "passed": true,
+            "actual": 0.17970363383637808,
+            "required": 0.02
+        },
+        "minimum_recall": {
+            "passed": true,
+            "actual": 0.9233128834355828,
+            "required": 0.9
+        },
+        "business_cost": {
+            "passed": false,
+            "actual": 566000.0,
+            "champion_cost": 526500.0,
+            "maximum_allowed": 526500.0
+        },
+        "segment_recall": {
+            "passed": false,
+            "details": [
+                {
+                    "segment_type": "geography_segments",
+                    "segment": "France",
+                    "recall": 0.900709219858156,
+                    "required_recall": 0.8,
+                    "passed": true
+                },
+                {
+                    "segment_type": "geography_segments",
+                    "segment": "Germany",
+                    "recall": 0.975,
+                    "required_recall": 0.8,
+                    "passed": true
+                },
+                {
+                    "segment_type": "geography_segments",
+                    "segment": "Spain",
+                    "recall": 0.8888888888888888,
+                    "required_recall": 0.8,
+                    "passed": true
+                },
+                {
+                    "segment_type": "age_segments",
+                    "segment": "Under 25",
+                    "recall": 0.6363636363636364,
+                    "required_recall": 0.8,
+                    "passed": false
+                },
+                {
+                    "segment_type": "age_segments",
+                    "segment": "25-34",
+                    "recall": 0.7567567567567568,
+                    "required_recall": 0.8,
+                    "passed": false
+                },
+                {
+                    "segment_type": "age_segments",
+                    "segment": "35-44",
+                    "recall": 0.9230769230769231,
+                    "required_recall": 0.8,
+                    "passed": true
+                },
+                {
+                    "segment_type": "age_segments",
+                    "segment": "45-54",
+                    "recall": 1.0,
+                    "required_recall": 0.8,
+                    "passed": true
+                },
+                {
+                    "segment_type": "age_segments",
+                    "segment": "55+",
+                    "recall": 0.9344262295081968,
+                    "required_recall": 0.8,
+                    "passed": true
+                }
+            ]
+        }
+    },
+    "metrics": {
+        "champion_f1": 0.4053198226725776,
+        "challenger_f1": 0.4781572676727562,
+        "f1_improvement": 0.17970363383637808,
+        "champion_recall": 0.9815950920245399,
+        "challenger_recall": 0.9233128834355828,
+        "champion_validation_cost": 526500.0,
+        "challenger_validation_cost": 566000.0
+    },
+    "model_name": "Banking-Customer-Churn",
+    "promotion_policy": {
+        "min_f1_improvement": 0.02,
+        "min_recall": 0.9,
+        "max_business_cost_increase": 0,
+        "min_segment_recall": 0.8,
+        "min_segment_customers": 30
+    }
+}

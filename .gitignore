@@ -1,4 +1,4 @@
-# Virtual environment
+# Virtual environments
 venv/
 .venv/
 env/
@@ -6,17 +6,47 @@ env/
 # Python cache
 __pycache__/
 *.py[cod]
-*.pyo
+*.pyo/
 
-# Jupyter Notebook
+# Jupyter
 .ipynb_checkpoints/
 
-# Environment variables and secrets
+# Secrets
 .env
 
-# IDE settings
+# IDE and OS
 .vscode/
-
-# OS files
 .DS_Store
 Thumbs.db
+
+# MLflow local data
+mlflow.db
+mlartifacts/
+
+# Local databases
+*.db
+
+# Temporary files
+tempCodeRunnerFile.py
+
+# Generated models
+artifacts/best_optuna_model.joblib
+/metrics.json
+
+# Docker environment configuration
+.env.*
+!.env.example
+
+# Generated batch inference outputs
+data/batch_predictions.csv
+
+# Local GitHub Actions runner (contains credentials)
+actions-runner/
+
+# Local MLflow databases and runtime storage
+mlflow.db/
+mlflow_data/
+mlflow_fresh_20261228/
+mlartifacts/
+# Python version-specific virtual environments
+.venv*/

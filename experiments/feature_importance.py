@@ -1,5 +1,5 @@
-import pandas as pd
 import joblib
+import pandas as pd
 
 from src.preprocessing import clean_data
 
@@ -26,15 +26,9 @@ feature_names = preprocessor.get_feature_names_out()
 importance = rf.feature_importances_
 
 # Create importance dataframe
-importance_df = pd.DataFrame({
-    "Feature": feature_names,
-    "Importance": importance
-})
+importance_df = pd.DataFrame({"Feature": feature_names, "Importance": importance})
 
-importance_df = importance_df.sort_values(
-    by="Importance",
-    ascending=False
-)
+importance_df = importance_df.sort_values(by="Importance", ascending=False)
 
 print(importance_df.head(15))
 

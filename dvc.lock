@@ -1,0 +1,98 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/raw/Customer_Churn.csv
+      hash: md5
+      md5: b9df6aa3169d4123d036ed39f83bc579
+      size: 933041
+    - path: src/data_validation.py
+      hash: md5
+      md5: 6d6fd047340f6e1e598eccb3e1e052a2
+      size: 1832
+    - path: src/prepare.py
+      hash: md5
+      md5: c5afe1e4ff74c552eb7853e7faa15e3c
+      size: 1674
+    - path: src/preprocessing.py
+      hash: md5
+      md5: b38d974ffd9ac6926b80b64dab84f174
+      size: 3359
+    params:
+      params.yaml:
+        data:
+          path: data/raw/Customer_Churn.csv
+          target: Exited
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 995c750380880a63c10e771f5bb9e073
+      size: 142302
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 296afd3aecf939151dd2d354e73063fa
+      size: 567612
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 296afd3aecf939151dd2d354e73063fa
+      size: 567612
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 5bb359d68dad9fd311a03b521b826f4e
+      size: 742
+    - path: src/preprocessing.py
+      hash: md5
+      md5: b38d974ffd9ac6926b80b64dab84f174
+      size: 3359
+    - path: src/train.py
+      hash: md5
+      md5: 868dae5cf9355ebed04c9ee1e8012ebc
+      size: 1888
+    params:
+      params.yaml:
+        artifacts.model_path: artifacts/dvc_baseline_model.joblib
+        data.target: Exited
+        model:
+          name: GradientBoostingClassifier
+          n_estimators: 100
+          learning_rate: 0.1
+          max_depth: 3
+          random_state: 42
+    outs:
+    - path: artifacts/dvc_baseline_model.joblib
+      hash: md5
+      md5: 545895187624f35e1b492ccf11d2b5f0
+      size: 147677
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: artifacts/dvc_baseline_model.joblib
+      hash: md5
+      md5: 545895187624f35e1b492ccf11d2b5f0
+      size: 147677
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 995c750380880a63c10e771f5bb9e073
+      size: 142302
+    - path: src/evaluate.py
+      hash: md5
+      md5: 49af468ca801839a50a315f540294fbd
+      size: 1668
+    params:
+      params.yaml:
+        artifacts.model_path: artifacts/dvc_baseline_model.joblib
+        data.target: Exited
+        evaluation:
+          primary_metric: f1
+          threshold: 0.5
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: eaa2185f42ec0bed541d5e95c37ac10e
+      size: 138

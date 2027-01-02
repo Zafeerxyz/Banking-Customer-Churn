@@ -1,29 +1,21 @@
 import pandas as pd
-
+from sklearn.dummy import DummyClassifier
+from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    f1_score,
+    precision_score,
+    recall_score,
+)
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer
-from sklearn.dummy import DummyClassifier
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
 
-from sklearn.metrics import (
-    accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    classification_report
-)
-
-from src.preprocessing import clean_data, build_preprocessor
 from src.feature_engineering import create_features
-
-from src.model import (
-    build_model,
-    build_knn_model,
-    build_random_forest_model
-)
-
+from src.model import build_knn_model, build_model, build_random_forest_model
+from src.preprocessing import build_preprocessor, clean_data
 
 # Load and clean dataset
 df = pd.read_csv("data/raw/Customer_Churn.csv")
@@ -35,22 +27,17 @@ y = df_clean["Exited"]
 
 # Train-test split
 X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42,
-    stratify=y
+    X, y, test_size=0.2, random_state=42, stratify=y
 )
 
 # Build Dummy Classifier pipeline
-dummy_model = Pipeline(steps=[
-    ("feature_engineering", FunctionTransformer(
-        create_features,
-        validate=False
-    )),
-    ("preprocessor", build_preprocessor()),
-    ("classifier", DummyClassifier(strategy="most_frequent"))
-])
+dummy_model = Pipeline(
+    steps=[
+        ("feature_engineering", FunctionTransformer(create_features, validate=False)),
+        ("preprocessor", build_preprocessor()),
+        ("classifier", DummyClassifier(strategy="most_frequent")),
+    ]
+)
 
 # Train
 dummy_model.fit(X_train, y_train)
@@ -68,9 +55,6 @@ print("F1 Score:", f1_score(y_test, y_pred, zero_division=0))
 
 print("\nClassification Report:")
 print(classification_report(y_test, y_pred, zero_division=0))
-
-
-
 
 
 # Build Logistic Regression pipeline
@@ -94,23 +78,17 @@ print("\nClassification Report:")
 print(classification_report(y_test, logistic_pred, zero_division=0))
 
 
-
-
-from sklearn.tree import DecisionTreeClassifier
-
-
 # Build Decision Tree pipeline
-decision_tree_model = Pipeline(steps=[
-    ("feature_engineering", FunctionTransformer(
-        create_features,
-        validate=False
-    )),
-    ("preprocessor", build_preprocessor()),
-    ("classifier", DecisionTreeClassifier(
-        class_weight="balanced",
-        random_state=42
-    ))
-])
+decision_tree_model = Pipeline(
+    steps=[
+        ("feature_engineering", FunctionTransformer(create_features, validate=False)),
+        ("preprocessor", build_preprocessor()),
+        (
+            "classifier",
+            DecisionTreeClassifier(class_weight="balanced", random_state=42),
+        ),
+    ]
+)
 
 # Train
 decision_tree_model.fit(X_train, y_train)
@@ -127,12 +105,11 @@ print("Recall:", recall_score(y_test, tree_pred, zero_division=0))
 print("F1 Score:", f1_score(y_test, tree_pred, zero_division=0))
 
 print("\nClassification Report:")
-print(classification_report(y_test, tree_pred, zero_division=0))    
-
+print(classification_report(y_test, tree_pred, zero_division=0))
 
 
 # Build Random Forest pipeline
-random_forest_model = random_forest_model = build_random_forest_model()
+random_forest_model = build_random_forest_model()
 
 # Train
 random_forest_model.fit(X_train, y_train)
@@ -151,22 +128,20 @@ print("F1 Score:", f1_score(y_test, rf_pred, zero_division=0))
 print("\nClassification Report:")
 print(classification_report(y_test, rf_pred, zero_division=0))
 
-from sklearn.ensemble import GradientBoostingClassifier
 
 # Build Gradient Boosting pipeline
-gradient_boosting_model = Pipeline(steps=[
-    ("feature_engineering", FunctionTransformer(
-        create_features,
-        validate=False
-    )),
-    ("preprocessor", build_preprocessor()),
-    ("classifier", GradientBoostingClassifier(
-        n_estimators=100,
-        learning_rate=0.1,
-        max_depth=3,
-        random_state=42
-    ))
-])
+gradient_boosting_model = Pipeline(
+    steps=[
+        ("feature_engineering", FunctionTransformer(create_features, validate=False)),
+        ("preprocessor", build_preprocessor()),
+        (
+            "classifier",
+            GradientBoostingClassifier(
+                n_estimators=100, learning_rate=0.1, max_depth=3, random_state=42
+            ),
+        ),
+    ]
+)
 
 # Train
 gradient_boosting_model.fit(X_train, y_train)
@@ -205,5 +180,3 @@ print("F1 Score:", f1_score(y_test, knn_pred, zero_division=0))
 
 print("\nClassification Report:")
 print(classification_report(y_test, knn_pred, zero_division=0))
-
-

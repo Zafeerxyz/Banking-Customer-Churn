@@ -1,14 +1,8 @@
 import pandas as pd
+from sklearn.model_selection import GridSearchCV, StratifiedKFold, train_test_split
 
-
-from sklearn.model_selection import (
-    train_test_split,
-    GridSearchCV,
-    StratifiedKFold
-)
-
-from src.preprocessing import clean_data
 from src.model import build_random_forest_model
+from src.preprocessing import clean_data
 
 df = pd.read_csv("data/raw/Customer_Churn.csv")
 df = clean_data(df)
@@ -18,10 +12,7 @@ y = df["Exited"]
 
 
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y,
-    test_size=0.2,
-    random_state=42,
-    stratify=y
+    X, y, test_size=0.2, random_state=42, stratify=y
 )
 
 rf_model = build_random_forest_model()
@@ -32,23 +23,15 @@ param_grid = {
     "classifier__max_depth": [None, 10, 15],
     "classifier__min_samples_split": [10, 13, 15],
     "classifier__min_samples_leaf": [2, 3, 5],
-    "classifier__max_features": ["sqrt"]
+    "classifier__max_features": ["sqrt"],
 }
 
 
-cv = StratifiedKFold(
-    n_splits=5,
-    shuffle=True,
-    random_state=42
-)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
 grid_search = GridSearchCV(
-    estimator=rf_model,
-    param_grid=param_grid,
-    scoring="f1",
-    cv=cv,
-    n_jobs=-1
-    )
+    estimator=rf_model, param_grid=param_grid, scoring="f1", cv=cv, n_jobs=-1
+)
 
 grid_search.fit(X_train, y_train)
 
@@ -68,7 +51,7 @@ from sklearn.metrics import (
     accuracy_score,
     classification_report,
     confusion_matrix,
-    f1_score
+    f1_score,
 )
 
 y_pred = best_model.predict(X_test)
